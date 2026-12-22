@@ -10,7 +10,7 @@ import { jstParts } from "./core/jma-temps.ts";
 import { OLD_AFTER_MS } from "./core/schedule.ts";
 import { chooseFullscreenPath, fitStage, pickConfig } from "./core/stage-fit.ts";
 import { SyncedClock, defaultSources, delayToNextHalfSecond, measureFirst, type SyncResult } from "./core/time-sync.ts";
-import { ScreenAwake, isStandalone, linkManifest, setupUpdates, store } from "./platform/env.ts";
+import { ScreenAwake, isHandheld, isStandalone, linkManifest, setupUpdates, store } from "./platform/env.ts";
 import { WeekDefsStore, fetchForecast } from "./platform/jma-api.ts";
 import { ASPECT, clockHtml, issuedAt, timeParts, type Tone } from "./ui/clock.ts";
 import { colon, digits } from "./ui/segments.ts";
@@ -80,7 +80,7 @@ function start(config: ClockConfig) {
     const cs = getComputedStyle(insets);
     const px = (k: "paddingTop" | "paddingRight" | "paddingBottom" | "paddingLeft") => parseFloat(cs[k]) || 0;
     const fit = fitStage({ width: innerWidth, height: innerHeight },
-      { top: px("paddingTop"), right: px("paddingRight"), bottom: px("paddingBottom"), left: px("paddingLeft") }, ASPECT[config.layout], config.rotate);
+      { top: px("paddingTop"), right: px("paddingRight"), bottom: px("paddingBottom"), left: px("paddingLeft") }, ASPECT[config.layout], config.rotate && isHandheld());
     stage.style.setProperty("--u", `${fit.width / 100}px`);
     // 焼き付きを減らすため、1分ごとに数pxの範囲で動かす
     const dx = [0, 2, 2, 0, -2, -2][shift % 6]!;

@@ -29,7 +29,7 @@ const FILES = { 130000: tokyo, 390000: kochi, "014100": doto };
 let passed = 0;
 
 async function open({ size = [1000, 800], jma = "ok", time = 3000, sw = false, now = NOW, reduced = false, touch = false, realClock = false, host = "github", init } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, timezoneId: "Asia/Tokyo", locale: "ja-JP", serviceWorkers: sw ? "allow" : "block", reducedMotion: reduced ? "reduce" : "no-preference", hasTouch: touch });
+  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, timezoneId: "Asia/Tokyo", locale: "ja-JP", serviceWorkers: sw ? "allow" : "block", reducedMotion: reduced ? "reduce" : "no-preference", hasTouch: touch, isMobile: touch });
   const st = { jma, time, calls: 0, sync: { github: 0, own: 0, fallback: 0 }, errors: [], urls: new Set(), ctx };
   await ctx.route("https://www.jma.go.jp/**", (r) => {
     const u = r.request().url();
@@ -175,15 +175,26 @@ await test("動きを減らす設定では、コロンを点滅させない", as
 });
 const L = { "wide54-short": "S02", "wide54-weekly-alt": "S03", "wide54-weekly": "S04", "wide169-short": "S05", "phone-landscape": "S06" };
 const AREAS = [{ area: "130010", point: "44132" }, { area: "014030", point: "20432" }, { area: "390020", point: "74372" }];
-await test("全レイアウト × 9画面サイズ × 3地域で、重なりとはみ出しがない", async () => {
-  const sizes = [[1024, 768], [1440, 900], [1920, 1080], [390, 844], [844, 390], [360, 640], [1180, 820], [820, 1180], [932, 371]];
-  const { page, close } = await open(); let n = 0;
-  for (const layout of Object.keys(L)) for (const a of AREAS) {
-    await page.goto(BASE + q({ layout, ...a })); await page.waitForFunction(() => document.querySelector("footer").innerText.includes("取得済み"));
-    for (const [width, height] of sizes) { await page.setViewportSize({ width, height }); await page.waitForTimeout(30); if (width < height) continue; const r = await inspect(page); assert.deepEqual(r, [], `${layout} ${a.area} ${width}x${height}`); n++; }
-    for (const [width, height] of [[390, 844], [820, 1180]]) { await page.setViewportSize({ width, height }); await page.waitForTimeout(30); const b = await page.locator(".stage").boundingBox(); assert.ok(b.x >= -3 && b.y >= -3 && b.x + b.width <= width + 3 && b.y + b.height <= height + 3 && b.height > b.width, `${layout} rotated`); n++; }
+await test("全レイアウト × 10画面サイズ × 3地域 × PC・タッチ端末で、向きが正しく、重なりとはみ出しがない", async () => {
+  const sizes = [[1024, 768], [1440, 900], [1920, 1080], [390, 844], [844, 390], [360, 640], [1180, 820], [820, 1180], [932, 371], [1225, 1345]];
+  let n = 0;
+  for (const touch of [false, true]) {
+    const { page, close } = await open({ touch });
+    for (const layout of Object.keys(L)) for (const a of AREAS) {
+      await page.goto(BASE + q({ layout, ...a })); await page.waitForFunction(() => document.querySelector("footer").innerText.includes("取得済み"));
+      for (const [width, height] of sizes) {
+        await page.setViewportSize({ width, height }); await page.waitForTimeout(30); n++;
+        const at = `${touch ? "touch" : "pc"} ${layout} ${a.area} ${width}x${height}`;
+        const b = await page.locator(".stage").boundingBox();
+        assert.ok(b.x >= -3 && b.y >= -3 && b.x + b.width <= width + 3 && b.y + b.height <= height + 3, at);
+        const rotated = touch && width < height;
+        assert.equal(b.height > b.width, rotated, `rotation ${at}`); // PCでは縦長でも回転しない
+        if (!rotated) assert.deepEqual(await inspect(page), [], at);
+      }
+    }
+    await close();
   }
-  console.log("   確認した組み合わせ:", n); await close();
+  console.log("   確認した組み合わせ:", n);
 });
 await test("回転中のタップ位置が、見た目と一致する", async () => {
   const { page, close } = await open({ size: [390, 844], touch: true, time: 0 }); await page.goto(BASE + q({ layout: "phone-landscape" })); await page.waitForFunction(() => document.querySelectorAll(".st.ok").length === 2);
@@ -192,7 +203,7 @@ await test("回転中のタップ位置が、見た目と一致する", async ()
 await test("比較用の画面を保存", async () => {
   for (const [layout, id] of Object.entries(L)) { const { page, close } = await open({ size: id === "S06" ? [844, 390] : [1024, 768] }); await page.goto(BASE + q({ layout })); await page.waitForFunction(() => document.querySelector("footer").innerText.includes("GitHubの時刻") && document.querySelector("footer").innerText.includes("取得済み")); await page.screenshot({ path: `${SHOTS}${id}.png` }); await close(); }
   for (const [size, n] of [[[1024, 768], "S01"], [[390, 844], "S01_mobile"], [[1440, 900], "S01_wide"]]) { const { page, close } = await open({ size }); await page.goto(BASE); await page.locator("#pref").selectOption("東京都"); await page.locator("#area").selectOption("130010/44132"); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0); await page.screenshot({ path: `${SHOTS}${n}.png`, fullPage: n !== "S01" }); await close(); }
-  for (const [o, size, n] of [[{ layout: "phone-landscape" }, [390, 844], "S06_portrait"], [{ layout: "phone-landscape", debug: "1" }, [1024, 768], "S06_debug"], [{ area: "014030", point: "20432" }, [1024, 768], "S04_snow"]]) { const { page, close } = await open({ size }); await page.goto(BASE + q(o)); await page.waitForFunction(() => document.querySelector("footer").innerText.includes("取得済み")); await page.screenshot({ path: `${SHOTS}${n}.png` }); await close(); }
+  for (const [o, size, n, touch] of [[{ layout: "phone-landscape" }, [390, 844], "S06_portrait", true], [{}, [1225, 1345], "PC_tall"], [{ layout: "phone-landscape", debug: "1" }, [1024, 768], "S06_debug"], [{ area: "014030", point: "20432" }, [1024, 768], "S04_snow"]]) { const { page, close } = await open({ size, touch }); await page.goto(BASE + q(o)); await page.waitForFunction(() => document.querySelector("footer").innerText.includes("取得済み")); await page.screenshot({ path: `${SHOTS}${n}.png` }); await close(); }
 });
 await test("オフラインでも起動し、前回の予報を表示する", async () => {
   const { page, st, close } = await open({ sw: true, realClock: true }); await page.goto(BASE + q());
