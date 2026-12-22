@@ -1,0 +1,132 @@
+/* 自動生成。直接編集せず tokens.json を変更する。 */
+:root,
+[data-theme="ai"] {
+  color-scheme: dark;
+  --c-bg: #111a30;
+  --c-surface: #1b2743;
+  --c-border: #35446a;
+  --c-border-input: #7f90b8;
+  --c-text: #f4efe2;
+  --c-text-muted: #b3bdd4;
+  --c-accent: #ffc05c;
+  --c-on-accent: #1d1504;
+  --c-danger: #ff9d8f;
+  --c-success: #8fdcb0;
+  --c-segment-off: #1a2440;
+  --c-sun: #ffc05c;
+  --c-cloud: #c3cde2;
+  --c-rain: #79c3ff;
+  --c-snow: #ffffff;
+  --c-temp-min: #9ccdff;
+  --c-temp-max: #ffb08a;
+}
+[data-theme="sumi"] {
+  color-scheme: dark;
+  --c-bg: #000000;
+  --c-surface: #141414;
+  --c-border: #383838;
+  --c-border-input: #8a8a8a;
+  --c-text: #efefec;
+  --c-text-muted: #b0b0ac;
+  --c-accent: #e4d9a8;
+  --c-on-accent: #17150a;
+  --c-danger: #ff9c92;
+  --c-success: #a3d9ae;
+  --c-segment-off: #101010;
+  --c-sun: #f2e3a0;
+  --c-cloud: #c4c4c0;
+  --c-rain: #a9c7e0;
+  --c-snow: #ffffff;
+  --c-temp-min: #b4cce0;
+  --c-temp-max: #eec0a4;
+}
+[data-theme="kami"] {
+  color-scheme: light;
+  --c-bg: #f5f7f6;
+  --c-surface: #ffffff;
+  --c-border: #cfd6d3;
+  --c-border-input: #74807b;
+  --c-text: #17211e;
+  --c-text-muted: #51605a;
+  --c-accent: #a8321a;
+  --c-on-accent: #ffffff;
+  --c-danger: #b3261e;
+  --c-success: #1c6b45;
+  --c-segment-off: #e9edeb;
+  --c-sun: #b96a00;
+  --c-cloud: #66757f;
+  --c-rain: #1f66ad;
+  --c-snow: #5a7f9c;
+  --c-temp-min: #1d5f9f;
+  --c-temp-max: #a8321a;
+}
+[data-theme="tomoshibi"] {
+  color-scheme: dark;
+  --c-bg: #120805;
+  --c-surface: #1f100a;
+  --c-border: #4a2a1c;
+  --c-border-input: #a5674a;
+  --c-text: #f59a5e;
+  --c-text-muted: #cf8054;
+  --c-accent: #ffb27a;
+  --c-on-accent: #210e05;
+  --c-danger: #ff8c78;
+  --c-success: #d9a860;
+  --c-segment-off: #1c0d08;
+  --c-sun: #ffb04f;
+  --c-cloud: #d08d68;
+  --c-rain: #e08a6a;
+  --c-snow: #ffd2b0;
+  --c-temp-min: #dc9270;
+  --c-temp-max: #ffa35c;
+}
+[data-theme="wakatake"] {
+  color-scheme: light;
+  --c-bg: #d9ebdf;
+  --c-surface: #ecf6ef;
+  --c-border: #a9c9b4;
+  --c-border-input: #55806a;
+  --c-text: #0e2f22;
+  --c-text-muted: #355a49;
+  --c-accent: #0c5f45;
+  --c-on-accent: #ffffff;
+  --c-danger: #9c2418;
+  --c-success: #0f5e3d;
+  --c-segment-off: #cde2d4;
+  --c-sun: #a35a00;
+  --c-cloud: #4f6d70;
+  --c-rain: #135f94;
+  --c-snow: #41718a;
+  --c-temp-min: #125a8e;
+  --c-temp-max: #93401a;
+}
+:root {
+  --font: "Hiragino Sans", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --t-sm: 400 0.875rem/1.5 var(--font);
+  --t-base: 400 1rem/1.625 var(--font);
+  --t-label: 600 1rem/1.5 var(--font);
+  --t-lg: 700 1.25rem/1.5 var(--font);
+  --t-xl: 700 1.75rem/1.3571428571428572 var(--font);
+  --s-0: 0rem;
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --m-fast: 120ms;
+  --m-base: 200ms;
+  --m-ease: cubic-bezier(.2,.8,.2,1);
+}
+/* 時計画面の単位。--u は表示領域の幅の1/100 */
+.stage {
+  --k-note: calc(var(--u) * 1.5);
+  --k-label: calc(var(--u) * 1.9);
+  --k-value: calc(var(--u) * 2.6);
+  --k-date: calc(var(--u) * 3.4);
+  --k-temp: calc(var(--u) * 4.4);
+}

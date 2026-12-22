@@ -1,0 +1,20 @@
+{
+  "name": "yoho-dokei",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run tokens && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tokens": "node design/build-tokens.mjs",
+    "test": "node --test test/*.test.ts",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

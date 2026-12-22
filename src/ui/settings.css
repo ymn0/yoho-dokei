@@ -1,0 +1,43 @@
+/* 設定画面の部品 */
+.set { max-width: 720px; margin-inline: auto; font: var(--t-base); color: var(--c-text); }
+.set * { box-sizing: border-box; }
+.set h1 { font: var(--t-xl); margin: 0 0 var(--s-5); }
+.set fieldset { border: 0; padding: 0; margin: 0 0 var(--s-6); min-width: 0; }
+.set legend, .set .lbl { font: var(--t-label); padding: 0; margin-bottom: var(--s-2); display: block; }
+.set .hint { font: var(--t-sm); color: var(--c-text-muted); margin: var(--s-2) 0 0; }
+.set .err { font: var(--t-sm); color: var(--c-danger); margin: var(--s-2) 0 0; }
+:is(.set.pair, .set .pair) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-4); }
+.set select, .set input[type="text"] { width: 100%; min-height: 48px; padding: 0 var(--s-3); font: inherit; color: inherit; background: var(--c-surface); border: 1px solid var(--c-border-input); border-radius: var(--r-sm); }
+.set select[aria-invalid="true"] { border: 2px solid var(--c-danger); }
+.set :is(select, input, button):focus-visible, .set label:has(input:focus-visible) { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.set .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-2); }
+.set .opt { display: flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: var(--s-2) var(--s-3); border: 1px solid var(--c-border-input); border-radius: var(--r-sm); cursor: pointer; }
+.set .opt:has(:checked) { border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); font-weight: 600; }
+.set input:is([type="radio"], [type="checkbox"]) { width: 20px; height: 20px; margin: 0; accent-color: var(--c-accent); flex: none; }
+.set .sw { width: 28px; height: 28px; border-radius: var(--r-sm); border: 1px solid var(--c-border-input); display: grid; place-items: center; font: 700 14px/1 var(--font); }
+.set .chk { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--c-border); cursor: pointer; }
+.btn { min-height: 48px; padding: 0 var(--s-5); font: var(--t-label); border-radius: var(--r-sm); border: 1px solid var(--c-border-input); background: none; color: var(--c-text); cursor: pointer; transition: transform var(--m-fast) var(--m-ease); }
+.btn.primary { background: var(--c-accent); color: var(--c-on-accent); border-color: var(--c-accent); }
+.btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: none; color: var(--c-text-muted); border: 1px dashed var(--c-border-input); cursor: not-allowed; text-decoration: none; }
+.set .row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.note { font: var(--t-sm); padding: var(--s-3) var(--s-4); border: 1px solid var(--c-border-input); border-radius: var(--r-sm); background: var(--c-surface); color: var(--c-text); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+html { background: var(--c-bg); }
+.settings-page { margin: 0; padding: var(--s-6) max(var(--s-4), env(safe-area-inset-right)) var(--s-8) max(var(--s-4), env(safe-area-inset-left)); }
+.set > p { margin: 0 0 var(--s-5); max-width: 40em; }
+.set h2 { font: var(--t-lg); margin: var(--s-7) 0 var(--s-3); }
+.set h3 { font: var(--t-label); margin: var(--s-5) 0 var(--s-2); }
+.set :is(ol, ul) { margin: 0 0 var(--s-4); padding-left: 1.4em; } .set li + li { margin-top: var(--s-2); }
+.set .shape { flex: none; width: 48px; height: 38px; fill: var(--c-border-input); }
+.set .shape .frame { fill: none; stroke: var(--c-border-input); }
+.set .opts.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.set .lbl[for="url"] { margin-top: var(--s-5); }
+.set dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0 var(--s-5); }
+.set dt, .set dd { margin: 0; padding: var(--s-2) 0; border-bottom: 1px solid var(--c-border); } .set dt { font-weight: 600; }
+.set a:not(.btn) { color: var(--c-accent); }
+.set .btn { display: inline-grid; place-items: center; text-decoration: none; }
+.set [role="status"]:empty { display: none; }
+@media (max-width: 480px) { .set dl { grid-template-columns: 1fr; } .set dt { border: 0; padding-bottom: 0; } }

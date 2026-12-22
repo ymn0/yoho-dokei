@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="時刻と気象庁の天気予報を、ひとつの画面に表示し続ける時計です。">
+<meta name="theme-color" content="#111a30">
+<link rel="apple-touch-icon" href="/icons/apple-180.png">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<title>予報どけい（仮称）</title>
+</head>
+<body class="settings-page">
+<main class="set">
+<h1>予報どけい（仮称）</h1>
+<p>時刻と天気予報を、開いたままの画面で確認できます。地域と見た目を選ぶと、専用のURLができます。</p>
+<p class="note" id="from-clock" hidden>時計を表示するには、最初に地域を選んでください。</p>
+<form>
+<fieldset><legend>地域</legend><div class="pair">
+<div><label class="lbl" for="pref">都道府県</label><select id="pref"><option value="">選択してください</option></select></div>
+<div><label class="lbl" for="area">地域（気温の地点）</label><select id="area" aria-describedby="area-hint"></select></div></div>
+<p class="hint" id="area-hint">週間予報は、選んだ地域を含む広い範囲の予報です。気温も代表地点の値になります。</p></fieldset>
+<fieldset><legend>画面の構成</legend><div class="opts wide" id="layouts"></div></fieldset>
+<fieldset><legend>配色</legend><div class="opts" id="themes"></div></fieldset>
+<fieldset><legend>時刻の表記</legend><div class="opts wide" id="hours"></div></fieldset>
+<fieldset><legend>表示の調整</legend>
+<label class="chk">コロンを点滅させる<input type="checkbox" name="colonBlink"></label>
+<label class="chk">1桁の時刻を0で始める（9:05を09:05）<input type="checkbox" name="leadingZero"></label>
+<label class="chk">縦長の画面では時計を横向きに回す<input type="checkbox" name="rotate"></label>
+<label class="chk">動作の詳細を表示する（確認用）<input type="checkbox" name="debug"></label></fieldset>
+<p class="note" id="need-area">地域を選ぶと、ここに時計のURLが表示されます。</p>
+<div id="result" hidden>
+<div class="row"><a class="btn primary" id="open" href="clock/">時計を開く</a><button class="btn" type="button" id="copy">URLをコピー</button><button class="btn" type="button" id="share" hidden>共有</button></div>
+<label class="lbl" for="url">時計のURL</label><input type="text" id="url" readonly>
+<p class="hint">URLには選んだ設定が含まれます。ブックマークや別の端末でも同じ表示になります。</p></div>
+<p class="note" id="message" role="status"></p>
+</form>
+
+<h2>時計画面での操作</h2>
+<dl>
+<dt>時の数字</dt><dd>先頭の0の有無を切り替え</dd>
+<dt>コロン</dt><dd>点滅の有無を切り替え</dd>
+<dt>「24時制」「午前」「午後」</dt><dd>時刻の表記を切り替え</dd>
+<dt>秒の数字</dt><dd>配色を切り替え</dd>
+<dt>左下の予報の状態</dt><dd>予報をすぐに更新（1分以上の間隔が必要）</dd>
+<dt>その右の時刻の状態</dt><dd>時刻を合わせ直す</dd>
+</dl>
+<p class="hint">変更した表示は端末に保存されます。画面に触れると、設定に戻るボタンが上部に出ます。</p>
+
+<h2>全画面で使う</h2>
+<h3>iPhone・iPad</h3>
+<ol><li>「時計を開く」で時計を表示します。</li><li>Safariの共有メニューから「ホーム画面に追加」を選びます。</li><li>追加されたアイコンから起動します。</li></ol>
+<p class="hint">iPadでは、時計画面の「全画面」ボタンも使えます。画面が途中で消える場合は、端末の自動ロックの設定を確認してください。</p>
+<h3>Android</h3>
+<ol><li>Chromeで時計を表示します。</li><li>メニューから「ホーム画面に追加」を選びます。</li><li>追加されたアイコンから起動すると、横向きの全画面になります。</li></ol>
+<h3>パソコン</h3>
+<p>時計画面の「全画面」ボタンを使います。</p>
+
+<h2>予報と時刻について</h2>
+<ul>
+<li>予報は<a href="https://www.jma.go.jp/bosai/forecast/">気象庁ホームページの天気予報</a>（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）のデータを、このアプリで加工して表示しています。気象庁が作成した画面ではありません。</li>
+<li>0時、5時、11時、17時の直後に更新を確認します。防災の判断には、気象庁の最新の発表を確認してください。</li>
+<li>時刻は、このサイトの公開先（GitHub Pagesなど）またはCloudflareのサーバの時刻に合わせます。起動から同期までの数秒間と、接続できない場合は、端末の時計を表示します。</li>
+<li>予報の取得のため、気象庁に接続します。公開先から時刻を読み取れない場合は、Cloudflareにも接続します。応答からは時刻だけを読み取ります。設定と予報は、この端末のブラウザ内だけに保存します。</li>
+</ul>
+</main>
+<noscript>設定にはJavaScriptが必要です。</noscript>
+<script type="module" src="/src/settings.ts"></script>
+</body>
+</html>
