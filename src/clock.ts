@@ -48,7 +48,7 @@ function start(config: ClockConfig) {
   const service = new ForecastService(point, {
     now: () => clock.now(), online: () => navigator.onLine, random: Math.random, weekDefs: () => defs.current,
     fetchForecast: async (code) => { void defs.update(clock.now()); return fetchForecast(code); },
-    load: () => { const s = store.json<Snapshot>("forecast"); return s?.v === 1 ? s : null; },
+    load: () => { const s = store.json<Snapshot>("forecast"); return s?.v === 2 ? s : null; },
     save: (s) => store.set("forecast", JSON.stringify(s)),
     onChange: () => render(),
   });

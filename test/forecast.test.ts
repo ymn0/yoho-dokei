@@ -125,3 +125,11 @@ test("再起動: 最新の保存があれば取得しない。地点が違う保
   const c = rig("22T13:10", tokyo, { ...a.st.saved!, pointCode: "1" }); assert.equal(c.svc.snapshot, null);
   const d = rig("23T06:00", tokyo, a.st.saved); assert.ok(d.svc.snapshot); await d.svc.tick(); assert.equal(d.st.calls, 1);
 });
+test("天気コード: 朝の霧、雷を伴う雨、みぞれ", () => {
+  assert.deepEqual(markOf("130"), { main: "clear" }); assert.deepEqual(markOf("131"), { main: "clear" });
+  assert.deepEqual(markOf("218"), { main: "cloudy", join: "then", sub: "mixed" });
+  assert.deepEqual(markOf("240"), { main: "cloudy", join: "sometimes", sub: "rain" });
+  assert.deepEqual(markOf("329"), { main: "rain", join: "briefly", sub: "mixed" });
+  assert.deepEqual(markOf("426"), { main: "snow", join: "then", sub: "mixed" });
+  assert.deepEqual(markOf("427"), { main: "snow", join: "briefly", sub: "mixed" });
+});

@@ -38,7 +38,7 @@ const degrees = (s: string): Reading => (/^-?\d{1,2}$/.test(s) ? Number(s) : nul
 
 /** 端末に保存する単位。表示日が変わっても読み直せるよう、日付で引ける形にする。 */
 export interface Snapshot {
-  v: 1;
+  v: 2;
   areaCode: string;
   pointCode: string;
   shortReportedAt: string;
@@ -111,7 +111,7 @@ export function toSnapshot(json: unknown, point: AreaPoint, defs: WeekDefs, now:
     };
   });
   return {
-    v: 1, areaCode: point.areaCode, pointCode: point.pointCode, shortReportedAt: short.at, weeklyReportedAt: week.at,
+    v: 2, areaCode: point.areaCode, pointCode: point.pointCode, shortReportedAt: short.at, weeklyReportedAt: week.at,
     weather, pops, temps, weekly, unknownCodes: [...unknown], fetchedAt: now,
     weekSamePoint: !!tRow && (tRow.area.code === point.pointCode || tRow.area.name === point.pointName),
   };
